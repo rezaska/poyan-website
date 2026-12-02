@@ -13,6 +13,7 @@
   };
 
   /* ---- header line ---------------------------------------------------- */
+  $('mark').textContent = SITE.name.toUpperCase();
   var bits = [SITE.location, 'Available for freelance'].filter(Boolean);
   $('hero-eyebrow').textContent = bits.join(' · ');
 

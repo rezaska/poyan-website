@@ -5,9 +5,9 @@
 /* The bits that are personal to Poyan.
    >>> The four lines marked TODO are placeholders. Replace them. <<< */
 const SITE = {
-  name:      'Poyan',
+  name:      'Poyan Soleimani',
   role:      'Creative Video Editor',
-  location:  'Sydney, Australia',          // TODO confirm — guessed from the client list
+  location:  '',                           // left blank on purpose — not shown anywhere
   email:     'hello@example.com',          // TODO his real email
   instagram: '',                           // TODO handle without the @, e.g. 'poyan.edits'
   vimeo:     '',                           // TODO vimeo.com/<this>, leave '' to hide the link
