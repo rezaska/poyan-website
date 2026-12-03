@@ -80,6 +80,10 @@ button{font:inherit;color:inherit}
   font-size:clamp(50px,11.5vw,146px);line-height:.86;letter-spacing:-.035em;
 }
 .intro__title em{font-style:normal;font-variation-settings:'wdth' 72;font-weight:500;letter-spacing:-.012em}
+.intro__lede{
+  margin-top:clamp(26px,3.4vw,42px);max-width:50ch;
+  font-size:clamp(16px,1.7vw,19px);line-height:1.55;color:var(--mut);
+}
 
 /* ---------- the card grid --------------------------------------------- */
 .work{padding-bottom:clamp(72px,11vw,140px)}

@@ -9,6 +9,9 @@ const SITE = {
   instagram: '',                           // TODO handle without the @, e.g. 'poyan.edits'
   vimeo:     '',                           // TODO vimeo.com/<this>, leave '' to hide
 
+  // The line under the headline.
+  lede: 'I cut short-form social video, commercial promos and motion graphics — the kind of edit that has to land in the first two seconds.',
+
   about:  'I handle the back half of a shoot — assembly, pacing, sound, titles and colour. You send footage and a brief; you get back something you can post.',
 };
 

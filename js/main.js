@@ -15,6 +15,7 @@
 
   /* ---- static copy ----------------------------------------------------- */
   $('mark').textContent       = SITE.name.toUpperCase();
+  $('intro-lede').textContent = SITE.lede;
   $('about-text').textContent = SITE.about;
 
   /* ---- colour theme ---------------------------------------------------- */
