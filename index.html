@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poyan Soleimani — Creative Video Editor</title>
-<meta name="description" content="Poyan Soleimani is a creative video editor cutting short-form social video, commercial promos and motion graphics.">
+<meta name="description" content="Poyan Soleimani is a creative video editor working in short-form social video, commercial promos and motion graphics.">
 <meta property="og:title" content="Poyan Soleimani — Creative Video Editor">
 <meta property="og:description" content="Short-form social video, commercial promos and motion graphics.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/work/reems-jewellery-story-2.webp">
-<meta name="theme-color" content="#E7E8EA">
+<meta name="theme-color" content="#0E0F11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,77 +23,40 @@
   <div class="nav__bar">
     <a class="nav__mark" href="#top" id="mark"></a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#reel">Reel</a>
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="nav__tc" aria-hidden="true"><span class="nav__rec"></span><span id="timecode">00:00:00:00</span></p>
   </div>
-  <div class="nav__track"><span class="nav__playhead" id="playhead"></span></div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
+  <section class="intro">
     <div class="wrap">
-      <p class="eyebrow" id="hero-eyebrow"></p>
-      <h1 class="hero__title">Creative<br><em>Video&nbsp;Editor</em></h1>
-      <div class="hero__foot">
-        <p class="hero__lede">I cut short-form social video, commercial promos and motion graphics — the kind of edit that has to land in the first two seconds.</p>
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="#reel">Watch the reel</a>
-          <a class="btn" href="#work">See the work</a>
-        </div>
-      </div>
-    </div>
-    <div class="strip" aria-hidden="true"><div class="strip__track" id="strip"></div></div>
-  </section>
-
-  <section class="section section--dark" id="reel">
-    <div class="wrap">
-      <div class="sechead sechead--dark">
-        <h2 class="sechead__h">The reel</h2>
-        <p class="sechead__meta" id="reel-meta"></p>
-      </div>
-      <div class="monitor" id="monitor"></div>
+      <h1 class="intro__line" id="intro-line"></h1>
+      <p class="intro__status" id="intro-status"></p>
     </div>
   </section>
 
-  <section class="section" id="work">
+  <section class="work" id="work">
     <div class="wrap">
-      <div class="sechead">
-        <h2 class="sechead__h">Selected work</h2>
-        <p class="sechead__meta" id="work-meta"></p>
-      </div>
       <ul class="grid" id="grid"></ul>
-      <noscript><p class="note">This page needs JavaScript to list the work. <a href="mailto:hello@example.com">Email me</a> and I will send the reel directly.</p></noscript>
+      <noscript><p class="note">This page needs JavaScript to show the work.</p></noscript>
     </div>
   </section>
 
-  <section class="section section--tint" id="cuts">
-    <div class="wrap">
-      <div class="sechead"><h2 class="sechead__h">What I cut</h2></div>
-      <ul class="cuts" id="cuts-list"></ul>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="wrap about">
-      <div class="about__body">
-        <div class="sechead"><h2 class="sechead__h">About</h2></div>
-        <p>I am a video editor working with brands, agencies and small businesses. Most of what I do is short — a fifteen second story promo, a thirty second product spot, a motion graphics post that has to stop a thumb mid-scroll.</p>
-        <p>I handle the whole back half of a shoot: assembly, pacing, sound, titles and colour. You send footage and a brief; you get back something you can post.</p>
+  <section class="tail" id="about">
+    <div class="wrap tail__in">
+      <div class="tail__col">
+        <h2 class="tail__h">About</h2>
+        <p id="about-text"></p>
       </div>
-      <dl class="facts" id="facts"></dl>
-    </div>
-  </section>
-
-  <section class="section section--dark" id="contact">
-    <div class="wrap contact">
-      <div class="sechead sechead--dark"><h2 class="sechead__h">Have something to cut?</h2></div>
-      <a class="contact__email" id="contact-email" href="#"></a>
-      <ul class="contact__links" id="contact-links"></ul>
+      <div class="tail__col" id="contact">
+        <h2 class="tail__h">Contact</h2>
+        <a class="tail__email" id="contact-email" href="#"></a>
+        <ul class="tail__links" id="contact-links"></ul>
+      </div>
     </div>
   </section>
 
@@ -106,12 +69,27 @@
   </div>
 </footer>
 
-<div class="lb" id="lb" hidden>
-  <div class="lb__scrim" data-close></div>
-  <div class="lb__box" role="dialog" aria-modal="true" aria-label="Video player">
-    <button class="lb__close" id="lb-close" type="button">Close <span aria-hidden="true">✕</span></button>
-    <p class="lb__cap" id="lb-cap"></p>
-    <div class="lb__frame" id="lb-frame"></div>
+<!-- project overlay -->
+<div class="ov" id="ov" hidden>
+  <div class="ov__scrim" data-close></div>
+  <div class="ov__box" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <div class="ov__bar">
+      <p class="ov__count" id="ov-count"></p>
+      <div class="ov__nav">
+        <button type="button" id="ov-prev" aria-label="Previous project">←</button>
+        <button type="button" id="ov-next" aria-label="Next project">→</button>
+        <button type="button" id="ov-close" aria-label="Close">Close ✕</button>
+      </div>
+    </div>
+    <div class="ov__body">
+      <div class="ov__stage" id="ov-stage"></div>
+      <aside class="ov__info">
+        <h2 class="ov__title" id="ov-title"></h2>
+        <p class="ov__format" id="ov-format"></p>
+        <p class="ov__desc" id="ov-desc"></p>
+        <dl class="ov__facts" id="ov-facts"></dl>
+      </aside>
+    </div>
   </div>
 </div>
 

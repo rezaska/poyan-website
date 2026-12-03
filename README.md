@@ -1,4 +1,4 @@
-# Poyan — Creative Video Editor
+# Poyan Soleimani — Creative Video Editor
 
 A one-page portfolio. Plain HTML, CSS and JavaScript — no build step, no
 dependencies, nothing to keep up to date.
@@ -9,6 +9,7 @@ css/styles.css      all styling
 js/site.js          >>> the only file you normally edit <<<
 js/main.js          rendering and behaviour
 assets/work/        square cover images (WebP, ~35 KB each)
+assets/preview/     silent hover loops (MP4, ~80 KB each)
 assets/originals/   the untouched 1080px PNGs, kept out of the page
 ```
 
@@ -34,24 +35,48 @@ Four placeholders in `js/site.js` are marked `TODO`:
 
 ## Adding the videos
 
-Videos are **not** stored in this repo — Git caps files at 100 MB and can't
-stream. Upload each one to Vimeo, then paste its numeric id.
+Each project needs **two** assets, because they do different jobs:
 
-A Vimeo URL looks like `vimeo.com/987654321`. The id is `987654321`.
+| | Where it lives | What it's for |
+|---|---|---|
+| **preview** | `assets/preview/*.mp4` | 4–5s silent loop, plays on hover. Ships in the repo. ~80 KB each |
+| **full video** | Vimeo | the real thing, loaded only when a card is opened |
 
-**The showreel** — set `reelVimeoId` in `js/site.js`. Until it's set, the reel
-section shows a tidy placeholder panel instead of a broken player.
+Hover-preview can't use a Vimeo embed — twelve iframes on one page would crawl.
+That's why the small local loop exists.
 
-**A single project** — find it in the `PROJECTS` list and fill in `vimeoId`:
+### The previews are currently placeholders
 
-```js
-{ client: 'Twix', format: 'Short Ad Video', year: 2022,
-  cover: 'assets/work/twix-short-ad.webp', vimeoId: '987654321' },
+Every file in `assets/preview/` is a slow zoom generated from the cover image,
+so the hover effect can be seen working. Replace each with a real cut from the
+actual video:
+
+```bash
+ffmpeg -i source.mp4 -ss 3 -t 5 -an \
+  -vf "scale=640:640:force_original_aspect_ratio=increase,crop=640:640" \
+  -c:v libx264 -crf 30 -preset slow -movflags +faststart \
+  assets/preview/<slug>.mp4
 ```
 
-A project with a `vimeoId` becomes clickable and opens in a lightbox. One
-without stays a still image, with no play button — so the page never looks
-broken while the uploads are in progress.
+Pick five seconds that sell the edit — movement, a cut, a reveal. Keep it
+silent; it plays without a click, so it must never make noise.
+
+### The full videos
+
+Upload to Vimeo, then paste the numeric id. `vimeo.com/987654321` → `'987654321'`.
+
+```js
+vimeoId: '987654321',
+```
+
+Until an id is set, opening a card shows the preview loop large with a note.
+Nothing looks broken while uploads are in progress.
+
+### The descriptions are placeholders too
+
+Every `description` in `js/site.js` describes the *format*, not the actual
+brief — they were written from the cover images, not from knowledge of the job.
+Poyan should rewrite them.
 
 ## Adding a new project
 
@@ -59,7 +84,8 @@ broken while the uploads are in progress.
    ```bash
    cwebp -q 82 -resize 1000 0 cover.png -o assets/work/my-project.webp
    ```
-2. Copy a block in the `PROJECTS` list in `js/site.js` and edit it.
+2. Generate a preview loop (see above) into `assets/preview/`.
+3. Copy a block in the `PROJECTS` list in `js/site.js` and edit it.
 
 Order in the list is the order on the page. Put the strongest work first.
 

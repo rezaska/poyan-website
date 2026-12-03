@@ -1,135 +1,31 @@
-/* main.js — rendering and behaviour. You should not need to edit this file;
-   everything that changes lives in js/site.js. */
+/* main.js — rendering and behaviour. Content lives in js/site.js. */
 (function () {
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var FPS = 25;
-  var el = function (tag, cls, text) {
+  function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
-  };
-
-  /* ---- header line ---------------------------------------------------- */
-  $('mark').textContent = SITE.name.toUpperCase();
-  var bits = [SITE.location, 'Available for freelance'].filter(Boolean);
-  $('hero-eyebrow').textContent = bits.join(' · ');
-
-  /* ---- the filmstrip. Covers are listed twice so the loop is seamless. - */
-  var strip = $('strip');
-  PROJECTS.concat(PROJECTS).forEach(function (p) {
-    var img = el('img');
-    img.src = p.cover;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    strip.appendChild(img);
-  });
-
-  /* ---- the reel monitor ----------------------------------------------- */
-  var monitor = $('monitor');
-  $('reel-meta').textContent = SITE.reelVimeoId && SITE.reelRuntime
-    ? SITE.reelRuntime
-    : (SITE.reelVimeoId ? 'Showreel' : 'Not uploaded yet');
-
-  if (SITE.reelVimeoId) {
-    var play = el('button', 'monitor__play');
-    play.type = 'button';
-    play.appendChild(el('span', 'monitor__disc'));
-    play.appendChild(el('span', null, 'Play the showreel'));
-    play.addEventListener('click', function () {
-      monitor.innerHTML = '';
-      monitor.appendChild(frameFor(SITE.reelVimeoId));
-    });
-    monitor.appendChild(play);
-  } else {
-    var soon = el('div', 'monitor__soon');
-    soon.appendChild(el('b', null, 'The showreel goes here'));
-    soon.appendChild(el('span', null,
-      'Upload the reel to Vimeo, then paste its id into reelVimeoId in js/site.js.'));
-    monitor.appendChild(soon);
-
-    /* broadcast colour bars — the one moment of colour on the dark panel */
-    var bars = el('div', 'monitor__bars');
-    ['#C0C0C0', '#C0C000', '#00C0C0', '#00C000', '#C000C0', '#C00000', '#0000C0']
-      .forEach(function (c) { var i = el('i'); i.style.background = c; bars.appendChild(i); });
-    monitor.appendChild(bars);
   }
 
-  function frameFor(id, label) {
-    var f = document.createElement('iframe');
-    f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(id) +
-            '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
-    f.allow = 'autoplay; fullscreen; picture-in-picture';
-    f.allowFullscreen = true;
-    f.title = label || 'Showreel';
-    return f;
-  }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch   = window.matchMedia('(hover: none)').matches;
 
-  /* ---- the work grid --------------------------------------------------- */
-  var grid = $('grid');
-  var playable = PROJECTS.filter(function (p) { return p.vimeoId; }).length;
-  $('work-meta').textContent = PROJECTS.length + ' pieces' +
-    (playable ? ' · ' + playable + ' playable' : '');
+  /* ---- static copy ----------------------------------------------------- */
+  $('mark').textContent        = SITE.name.toUpperCase();
+  $('intro-line').textContent  = SITE.line;
+  $('intro-status').textContent= SITE.status;
+  $('about-text').textContent  = SITE.about;
 
-  PROJECTS.forEach(function (p) {
-    var li = el('li', 'card');
-    var label = p.client + ' — ' + p.format;
-
-    var img = el('img');
-    img.src = p.cover;
-    img.alt = label;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.width = 1000; img.height = 1000;
-
-    if (p.vimeoId) {
-      var hit = el('button', 'card__hit');
-      hit.type = 'button';
-      hit.setAttribute('aria-label', 'Play ' + label);
-      hit.appendChild(img);
-      var veil = el('div', 'card__veil');
-      veil.appendChild(el('span', 'card__disc'));
-      veil.appendChild(el('span', null, 'Watch'));
-      hit.appendChild(veil);
-      hit.addEventListener('click', function () { openLightbox(p.vimeoId, label); });
-      li.appendChild(hit);
-    } else {
-      li.appendChild(img);
-      li.appendChild(el('p', 'card__tag', String(p.year)));
-    }
-    grid.appendChild(li);
-  });
-
-  /* ---- what I cut ------------------------------------------------------ */
-  var cuts = $('cuts-list');
-  CUTS.forEach(function (c) {
-    var li = el('li');
-    li.appendChild(el('h3', null, c.title));
-    li.appendChild(el('p', null, c.note));
-    cuts.appendChild(li);
-  });
-
-  /* ---- facts ----------------------------------------------------------- */
-  var facts = $('facts');
-  FACTS.forEach(function (f) {
-    var row = el('div');
-    row.appendChild(el('dt', null, f.k));
-    row.appendChild(el('dd', null, f.v));
-    facts.appendChild(row);
-  });
-
-  /* ---- contact + footer ------------------------------------------------ */
   var mail = $('contact-email');
   mail.href = 'mailto:' + SITE.email;
   mail.textContent = SITE.email;
 
   var links = $('contact-links');
   if (SITE.instagram) links.appendChild(linkTo('https://instagram.com/' + SITE.instagram, 'Instagram'));
-  if (SITE.vimeo) links.appendChild(linkTo('https://vimeo.com/' + SITE.vimeo, 'Vimeo'));
-  if (SITE.location) links.appendChild(el('li', 'contact__where', 'Based in ' + SITE.location));
+  if (SITE.vimeo)     links.appendChild(linkTo('https://vimeo.com/' + SITE.vimeo, 'Vimeo'));
   function linkTo(href, text) {
     var li = el('li'), a = el('a', null, text);
     a.href = href; a.rel = 'noopener'; a.target = '_blank';
@@ -139,56 +35,158 @@
   $('foot-name').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name;
   $('foot-role').textContent = SITE.role;
 
-  /* ---- the signature: scrolling the page scrubs a timecode ------------- */
-  var tc = $('timecode'), head = $('playhead');
-  var totalFrames = PROJECTS.length * 15 * FPS; /* the sequence runs 15s a clip */
+  /* ---- cards ------------------------------------------------------------ */
+  var grid = $('grid');
+  var cards = [];
 
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function scrub() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    var f = Math.round(pct * totalFrames);
-    tc.textContent = pad(Math.floor(f / (3600 * FPS))) + ':' +
-                     pad(Math.floor(f / (60 * FPS)) % 60) + ':' +
-                     pad(Math.floor(f / FPS) % 60) + ':' +
-                     pad(f % FPS);
-    head.style.width = (pct * 100).toFixed(3) + '%';
-  }
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { scrub(); ticking = false; });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  scrub();
+  PROJECTS.forEach(function (p, i) {
+    var label = p.client + ' — ' + p.format;
 
-  /* ---- lightbox -------------------------------------------------------- */
-  var lb = $('lb'), lbFrame = $('lb-frame'), lbCap = $('lb-cap'), lbClose = $('lb-close');
-  var lastFocus = null;
+    var li  = el('li', 'card');
+    var hit = el('button', 'card__hit');
+    hit.type = 'button';
+    hit.setAttribute('aria-label', 'Open ' + label);
 
-  function openLightbox(id, label) {
-    lastFocus = document.activeElement;
-    lbCap.textContent = label;
-    lbFrame.innerHTML = '';
-    lbFrame.appendChild(frameFor(id, label));
-    lb.hidden = false;
-    document.body.style.overflow = 'hidden';
-    lbClose.focus();
+    var img = el('img', 'card__still');
+    img.src = p.cover; img.alt = label;
+    img.loading = i < 6 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.width = 1000; img.height = 1000;
+
+    var vid = el('video', 'card__prev');
+    vid.muted = true; vid.loop = true; vid.playsInline = true;
+    vid.setAttribute('muted', '');          /* iOS wants the attribute too */
+    vid.setAttribute('playsinline', '');
+    vid.preload = 'none';
+    vid.tabIndex = -1;
+    vid.setAttribute('aria-hidden', 'true');
+    vid.dataset.src = p.preview;
+
+    var lab = el('div', 'card__label');
+    lab.appendChild(el('b', null, p.client));
+    lab.appendChild(el('span', null, 'Open'));
+
+    hit.appendChild(img);
+    hit.appendChild(vid);
+    hit.appendChild(lab);
+    hit.appendChild(el('div', 'card__ring'));
+    li.appendChild(hit);
+    grid.appendChild(li);
+
+    cards.push({ li: li, vid: vid, hit: hit });
+
+    hit.addEventListener('click', function () { openAt(i); });
+
+    if (!reduced && !touch) {
+      hit.addEventListener('mouseenter', function () { play(i); });
+      hit.addEventListener('mouseleave', function () { stop(i); });
+      hit.addEventListener('focus', function () { play(i); });
+      hit.addEventListener('blur',  function () { stop(i); });
+    }
+  });
+
+  function play(i) {
+    var c = cards[i];
+    if (!c.vid.src) c.vid.src = c.vid.dataset.src;
+    c.li.classList.add('is-playing');
+    var r = c.vid.play();
+    if (r && r.catch) r.catch(function () { c.li.classList.remove('is-playing'); });
   }
-  function closeLightbox() {
-    lb.hidden = true;
-    lbFrame.innerHTML = '';          /* stops playback */
+  function stop(i) {
+    var c = cards[i];
+    c.li.classList.remove('is-playing');
+    c.vid.pause();
+    try { c.vid.currentTime = 0; } catch (e) {}
+  }
+
+  /* On touch there is no hover, so play whichever card is centred. */
+  if (!reduced && touch && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var i = cards.findIndex(function (c) { return c.li === e.target; });
+        if (i < 0) return;
+        if (e.intersectionRatio > 0.65) play(i); else stop(i);
+      });
+    }, { threshold: [0, 0.65, 1] });
+    cards.forEach(function (c) { io.observe(c.li); });
+  }
+
+  /* ---- project overlay --------------------------------------------------- */
+  var ov = $('ov'), stage = $('ov-stage'), facts = $('ov-facts');
+  var lastFocus = null, current = -1;
+
+  function openAt(i) {
+    current = (i + PROJECTS.length) % PROJECTS.length;
+    var p = PROJECTS[current];
+
+    if (ov.hidden) {
+      lastFocus = document.activeElement;
+      ov.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    $('ov-count').textContent  = String(current + 1).padStart(2, '0') + ' / ' + String(PROJECTS.length).padStart(2, '0');
+    $('ov-title').textContent  = p.client;
+    $('ov-format').textContent = p.format;
+    $('ov-desc').textContent   = p.description || '';
+
+    facts.innerHTML = '';
+    [['Role', p.role], ['Format', p.format], ['Year', p.year]].forEach(function (f) {
+      if (!f[1]) return;
+      var row = el('div');
+      row.appendChild(el('dt', null, f[0]));
+      row.appendChild(el('dd', null, String(f[1])));
+      facts.appendChild(row);
+    });
+
+    stage.innerHTML = '';
+    if (p.vimeoId) {
+      stage.classList.remove('ov__stage--square');
+      var f = document.createElement('iframe');
+      f.src = 'https://player.vimeo.com/video/' + encodeURIComponent(p.vimeoId) +
+              '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = p.client + ' — ' + p.format;
+      stage.appendChild(f);
+    } else {
+      /* no full video yet — show the loop large so the card still opens */
+      stage.classList.add('ov__stage--square');
+      var v = el('video');
+      v.src = p.preview; v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.autoplay = true;
+      stage.appendChild(v);
+      var r = v.play(); if (r && r.catch) r.catch(function(){});
+      stage.appendChild(el('p', 'ov__soon', 'Full video not uploaded yet — add a Vimeo id in js/site.js'));
+    }
+    $('ov-close').focus();
+  }
+
+  function closeOv() {
+    ov.hidden = true;
+    stage.innerHTML = '';                 /* stops playback */
     document.body.style.overflow = '';
+    current = -1;
     if (lastFocus) lastFocus.focus();
   }
-  lbClose.addEventListener('click', closeLightbox);
-  lb.querySelector('[data-close]').addEventListener('click', closeLightbox);
+
+  $('ov-close').addEventListener('click', closeOv);
+  ov.querySelector('[data-close]').addEventListener('click', closeOv);
+  $('ov-prev').addEventListener('click', function () { openAt(current - 1); });
+  $('ov-next').addEventListener('click', function () { openAt(current + 1); });
+
   document.addEventListener('keydown', function (e) {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    /* keep tab inside the dialog */
-    if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
+    if (ov.hidden) return;
+    if (e.key === 'Escape')     { closeOv(); return; }
+    if (e.key === 'ArrowLeft')  { openAt(current - 1); return; }
+    if (e.key === 'ArrowRight') { openAt(current + 1); return; }
+    if (e.key === 'Tab') {
+      var f = ov.querySelectorAll('button');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 })();
