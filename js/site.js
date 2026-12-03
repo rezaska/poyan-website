@@ -10,7 +10,10 @@ const SITE = {
   vimeo:     '',                           // TODO vimeo.com/<this>, leave '' to hide
 
   // The line under the headline.
-  lede: 'I cut short-form social video, commercial promos and motion graphics — the kind of edit that has to land in the first two seconds.',
+  // Alternates, if this one doesn't sound like him — swap in whichever fits:
+  //   'I cut short-form social video, commercial promos and motion graphics — work that has to earn its first two seconds.'
+  //   'Short-form social, commercial promos, motion graphics. Made for a phone, a thumb, and about two seconds.'
+  lede: 'I cut short-form social video, commercial promos and motion graphics. Work that gets two seconds to earn the rest.',
 
   // One string per paragraph. Add or remove freely.
   about: [
