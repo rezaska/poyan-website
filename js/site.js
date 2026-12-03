@@ -9,10 +9,6 @@ const SITE = {
   instagram: '',                           // TODO handle without the @, e.g. 'poyan.edits'
   vimeo:     '',                           // TODO vimeo.com/<this>, leave '' to hide
 
-  // The one sentence at the top of the page.
-  line:   'Poyan Soleimani is a creative video editor working in short-form social, commercial promos and motion graphics.',
-  status: 'Available for freelance',
-
   about:  'I handle the back half of a shoot — assembly, pacing, sound, titles and colour. You send footage and a brief; you get back something you can post.',
 };
 

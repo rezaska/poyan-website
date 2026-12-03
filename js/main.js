@@ -14,10 +14,23 @@
   var touch   = window.matchMedia('(hover: none)').matches;
 
   /* ---- static copy ----------------------------------------------------- */
-  $('mark').textContent        = SITE.name.toUpperCase();
-  $('intro-line').textContent  = SITE.line;
-  $('intro-status').textContent= SITE.status;
-  $('about-text').textContent  = SITE.about;
+  $('mark').textContent       = SITE.name.toUpperCase();
+  $('about-text').textContent = SITE.about;
+
+  /* ---- colour theme ---------------------------------------------------- */
+  var root = document.documentElement, themeBtn = $('theme');
+  function paintToggle() {
+    var dark = root.getAttribute('data-theme') !== 'light';
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paintToggle();
+  });
+  paintToggle();
 
   var mail = $('contact-email');
   mail.href = 'mailto:' + SITE.email;

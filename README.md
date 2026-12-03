@@ -9,9 +9,37 @@ css/styles.css      all styling
 js/site.js          >>> the only file you normally edit <<<
 js/main.js          rendering and behaviour
 assets/work/        square cover images (WebP, ~35 KB each)
-assets/preview/     silent hover loops (MP4, ~80 KB each)
-assets/originals/   the untouched 1080px PNGs, kept out of the page
+assets/preview/     silent hover loops (MP4, ~45 KB each)
+assets/originals/   the untouched source PNGs, text and all, kept out of the page
+tools/              one-off scripts, not used by the site
 ```
+
+## A note on the covers
+
+The source images each had the client name burned into them in white outlined
+text. That made the grid look like twelve title cards rather than a body of
+work, so the text was painted out with `tools/remove-burned-in-text.py`.
+
+It finds white letter fills that sit inside a darker stroke, then inpaints over
+them. It works as well as it does because the backgrounds were already blurred
+— smooth gradients are easy to reconstruct. A couple of covers have slight
+smudging where the text used to be; replacing them with real frame grabs from
+the videos would fix that for good.
+
+```bash
+python3 tools/remove-burned-in-text.py in.png out.png [mask-preview.png]
+```
+
+Needs `opencv-python-headless` and `numpy`. The originals are untouched in
+`assets/originals/` if you ever need to start over.
+
+## Colour theme
+
+The page ships dark and follows the visitor's system setting on first visit.
+The toggle in the top bar overrides that and remembers the choice in
+`localStorage`. Both palettes are defined as CSS custom properties at the top
+of `css/styles.css` — `:root` is dark, `:root[data-theme="light"]` is light.
+Nothing else in the stylesheet hard-codes a colour.
 
 ## Run it locally
 
