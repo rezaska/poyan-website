@@ -20,10 +20,20 @@
 
   /* ---- colour theme ---------------------------------------------------- */
   var root = document.documentElement, themeBtn = $('theme');
+  var SUN  = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
+             'stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
+             '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.2 12H1.8M22.2 12h-2.4' +
+             'M6.5 6.5 4.8 4.8M19.2 19.2l-1.7-1.7M17.5 6.5l1.7-1.7M4.8 19.2l1.7-1.7"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
+             'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+             '<path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>';
+
   function paintToggle() {
     var dark = root.getAttribute('data-theme') !== 'light';
-    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    /* show the mode the click will switch you to */
+    themeBtn.innerHTML = dark ? SUN : MOON;
     themeBtn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
+    themeBtn.setAttribute('title',      'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
   }
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -67,21 +77,25 @@
     img.decoding = 'async';
     img.width = 1000; img.height = 1000;
 
-    var vid = el('video', 'card__prev');
-    vid.muted = true; vid.loop = true; vid.playsInline = true;
-    vid.setAttribute('muted', '');          /* iOS wants the attribute too */
-    vid.setAttribute('playsinline', '');
-    vid.preload = 'none';
-    vid.tabIndex = -1;
-    vid.setAttribute('aria-hidden', 'true');
-    vid.dataset.src = p.preview;
+    /* a card only animates if it actually has a loop to play */
+    var vid = null;
+    if (p.preview) {
+      vid = el('video', 'card__prev');
+      vid.muted = true; vid.loop = true; vid.playsInline = true;
+      vid.setAttribute('muted', '');          /* iOS wants the attribute too */
+      vid.setAttribute('playsinline', '');
+      vid.preload = 'none';
+      vid.tabIndex = -1;
+      vid.setAttribute('aria-hidden', 'true');
+      vid.dataset.src = p.preview;
+    }
 
     var lab = el('div', 'card__label');
     lab.appendChild(el('b', null, p.client));
     lab.appendChild(el('span', null, 'Open'));
 
     hit.appendChild(img);
-    hit.appendChild(vid);
+    if (vid) hit.appendChild(vid);
     hit.appendChild(lab);
     hit.appendChild(el('div', 'card__ring'));
     li.appendChild(hit);
@@ -91,7 +105,7 @@
 
     hit.addEventListener('click', function () { openAt(i); });
 
-    if (!reduced && !touch) {
+    if (vid && !reduced && !touch) {
       hit.addEventListener('mouseenter', function () { play(i); });
       hit.addEventListener('mouseleave', function () { stop(i); });
       hit.addEventListener('focus', function () { play(i); });
@@ -101,6 +115,7 @@
 
   function play(i) {
     var c = cards[i];
+    if (!c.vid) return;
     if (!c.vid.src) c.vid.src = c.vid.dataset.src;
     c.li.classList.add('is-playing');
     var r = c.vid.play();
@@ -108,13 +123,14 @@
   }
   function stop(i) {
     var c = cards[i];
+    if (!c.vid) return;
     c.li.classList.remove('is-playing');
     c.vid.pause();
     try { c.vid.currentTime = 0; } catch (e) {}
   }
 
   /* On touch there is no hover, so play whichever card is centred. */
-  if (!reduced && touch && 'IntersectionObserver' in window) {
+  if (!reduced && touch && 'IntersectionObserver' in window && cards.some(function (c) { return c.vid; })) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var i = cards.findIndex(function (c) { return c.li === e.target; });
@@ -163,6 +179,9 @@
       f.allowFullscreen = true;
       f.title = p.client + ' — ' + p.format;
       stage.appendChild(f);
+    } else if (!p.preview) {
+      stage.classList.remove('ov__stage--square');
+      stage.appendChild(el('p', 'ov__soon', 'No video uploaded yet — add a Vimeo id in js/site.js'));
     } else {
       /* no full video yet — show the loop large so the card still opens */
       stage.classList.add('ov__stage--square');
