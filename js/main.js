@@ -16,7 +16,10 @@
   /* ---- static copy ----------------------------------------------------- */
   $('mark').textContent       = SITE.name.toUpperCase();
   $('intro-lede').textContent = SITE.lede;
-  $('about-text').textContent = SITE.about;
+  var aboutBox = $('about-text');
+  [].concat(SITE.about).forEach(function (para) {
+    aboutBox.appendChild(el('p', null, para));
+  });
 
   /* ---- colour theme ---------------------------------------------------- */
   var root = document.documentElement, themeBtn = $('theme');

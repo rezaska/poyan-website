@@ -136,6 +136,7 @@ button{font:inherit;color:inherit}
 @media (max-width:760px){.tail__in{grid-template-columns:1fr}}
 .tail__h{margin:0 0 16px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .tail__col p{max-width:54ch;color:var(--ink)}
+.tail__col p + p{margin-top:16px}
 .tail__email{display:inline-block;font-family:var(--display);font-variation-settings:'wdth' 88;font-weight:600;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;text-decoration:none;word-break:break-word;transition:color .2s}
 .tail__email:hover{color:var(--acc)}
 .tail__links{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}

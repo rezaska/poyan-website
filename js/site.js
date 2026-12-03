@@ -12,7 +12,11 @@ const SITE = {
   // The line under the headline.
   lede: 'I cut short-form social video, commercial promos and motion graphics — the kind of edit that has to land in the first two seconds.',
 
-  about:  'I handle the back half of a shoot — assembly, pacing, sound, titles and colour. You send footage and a brief; you get back something you can post.',
+  // One string per paragraph. Add or remove freely.
+  about: [
+    'I handle the back half of a shoot — assembly, pacing, sound, titles and colour. Most of that work is meant to go unnoticed: a cut moved two frames, music sitting properly under a voice, a grade that still reads on a phone in daylight.',
+    'Short-form gets watched closely and judged fast, so the detail is the whole job. Send footage and a brief, and you get back something worth putting your name on.',
+  ],
 };
 
 /* ---------------------------------------------------------------------------
