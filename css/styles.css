@@ -73,6 +73,24 @@ button{font:inherit;color:inherit}
 .nav__theme:active{transform:scale(.94)}
 .nav__theme:hover{color:var(--acc);border-color:var(--acc)}
 
+/* sun <-> moon morph. Default (and dark) is the sun; light shows the moon. */
+.ti{width:19px;height:19px;overflow:visible}
+.ti__body,.ti__bite,.ti__rays{transform-box:fill-box;transform-origin:center}
+.ti__body{fill:currentColor;transition:transform .5s cubic-bezier(.45,.05,.2,1)}
+.ti__bite{transition:transform .5s cubic-bezier(.45,.05,.2,1)}
+.ti__rays{
+  stroke:currentColor;stroke-width:1.7;stroke-linecap:round;
+  transition:transform .5s cubic-bezier(.45,.05,.2,1),opacity .34s ease;
+}
+/* sun */
+.ti__body{transform:scale(1)}
+.ti__bite{transform:translate(13px,-13px)}
+.ti__rays{opacity:1;transform:rotate(0deg) scale(1)}
+/* moon */
+:root[data-theme="light"] .ti__body{transform:scale(1.6)}
+:root[data-theme="light"] .ti__bite{transform:translate(0,0)}
+:root[data-theme="light"] .ti__rays{opacity:0;transform:rotate(-60deg) scale(.35)}
+
 /* ---------- intro ----------------------------------------------------- */
 .intro{padding-top:calc(var(--nav-h) + clamp(64px,11vw,140px));padding-bottom:clamp(44px,7vw,88px)}
 .intro__title{

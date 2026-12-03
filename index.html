@@ -35,7 +35,25 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="nav__theme" id="theme" type="button" aria-label="Switch colour theme"></button>
+    <button class="nav__theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg class="ti" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <mask id="themeBite">
+          <rect x="-20" y="-20" width="64" height="64" fill="#fff"/>
+          <circle class="ti__bite" cx="17" cy="7" r="9" fill="#000"/>
+        </mask>
+        <circle class="ti__body" cx="12" cy="12" r="5" mask="url(#themeBite)"/>
+        <g class="ti__rays">
+          <line x1="12"   y1="1.5"  x2="12"   y2="4.2"/>
+          <line x1="12"   y1="22.5" x2="12"   y2="19.8"/>
+          <line x1="1.5"  y1="12"   x2="4.2"  y2="12"/>
+          <line x1="22.5" y1="12"   x2="19.8" y2="12"/>
+          <line x1="19.4" y1="4.6"  x2="17.5" y2="6.5"/>
+          <line x1="4.6"  y1="19.4" x2="6.5"  y2="17.5"/>
+          <line x1="4.6"  y1="4.6"  x2="6.5"  y2="6.5"/>
+          <line x1="19.4" y1="19.4" x2="17.5" y2="17.5"/>
+        </g>
+      </svg>
+    </button>
   </div>
 </header>
 

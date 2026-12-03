@@ -20,18 +20,10 @@
 
   /* ---- colour theme ---------------------------------------------------- */
   var root = document.documentElement, themeBtn = $('theme');
-  var SUN  = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
-             'stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
-             '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.2 12H1.8M22.2 12h-2.4' +
-             'M6.5 6.5 4.8 4.8M19.2 19.2l-1.7-1.7M17.5 6.5l1.7-1.7M4.8 19.2l1.7-1.7"/></svg>';
-  var MOON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
-             'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-             '<path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/></svg>';
 
   function paintToggle() {
     var dark = root.getAttribute('data-theme') !== 'light';
-    /* show the mode the click will switch you to */
-    themeBtn.innerHTML = dark ? SUN : MOON;
+    /* the icon itself is static markup; CSS morphs it on [data-theme] */
     themeBtn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
     themeBtn.setAttribute('title',      'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
   }
